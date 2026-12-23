@@ -1,11 +1,9 @@
 <!doctype html>
-<html lang="ru">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Мультитул Антона Гомелько. Калькулятор чистой доходности квартиры под сдачу.">
-  <title>Мультитул — калькулятор доходности аренды</title>
-  <style>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Мультитул Антона Гомелько: бесплатный калькулятор стоимости 3D-печати. Сравните покупку принтера и заказ детали.">
+<title>Мультитул — калькулятор 3D-печати</title>
+<style>
     :root {
       color-scheme: light;
       --ink: #1b1b16;
@@ -93,202 +91,749 @@
       inset: 0;
       background: linear-gradient(90deg, var(--paper), transparent 28%);
     }
-    .tool { scroll-margin-top: 20px; padding-block: 44px 56px; }
-    h2 { margin: 0 0 10px; font-size: clamp(30px, 4vw, 52px); font-weight: 650; letter-spacing: -.055em; line-height: 1.07; }
-    h3 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -.025em; }
-    p { margin: 0 0 16px; }
-    .subtle, small { color: var(--muted); }
-    .layout { display: grid; grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr); gap: 16px; align-items: start; margin-top: 22px; }
-    .panel { border: 1px solid var(--line); border-radius: 25px; padding: clamp(18px, 3vw, 32px); background: #fefcf7; }
-    .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px 14px; }
-    label { display: block; font-size: 14px; font-weight: 650; margin-bottom: 6px; }
-    input {
-      border: 1px solid #c5c0b3;
-      border-radius: 12px;
-      background: var(--paper);
-      color: var(--ink);
-      font: inherit;
-      padding: 10px 12px;
-      width: 100%;
-      min-width: 0;
-      min-height: 46px;
-      font-variant-numeric: tabular-nums;
-    }
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
-    button {
-      font: inherit;
-      font-size: 14px;
-      font-weight: 700;
-      padding: 9px 14px;
-      min-height: 44px;
-      border-radius: 999px;
-      border: 1px solid #cbc5b7;
-      background: transparent;
-      color: var(--ink);
-      cursor: pointer;
-    }
-    button:hover { border-color: var(--ink); }
-    button[type=submit] { background: var(--lime); border-color: #b6d02f; padding-inline: 20px; }
-    button[type=submit]:hover { background: #cbe736; }
-    #example-note:not([hidden]) { display: block; margin-top: 12px; }
-    .result {
-      color: #fff;
-      background: radial-gradient(ellipse at 98% 0%, #3b4218 0%, #202018 49%, #1b1b16 76%);
-      border-color: #242419;
-      min-height: 192px;
-    }
-    .result p { color: #d5d5c6; max-width: 34ch; margin-top: 14px; }
-    dl:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 18px 0 0; }
-    .metric { padding-top: 10px; border-top: 1px solid #555747; min-width: 0; }
-    .metric:first-child { grid-column: 1 / -1; }
-    dt { color: #d5d5c6; font-size: 13px; }
-    dd { margin: 2px 0 0; font-weight: 680; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
-    dd strong { font-size: clamp(23px, 3.3vw, 39px); letter-spacing: -.045em; }
-    .metric:first-child strong { font-size: clamp(32px, 5vw, 60px); color: var(--lime); }
-    details { margin-top: 20px; padding-block: 14px; border-block: 1px solid var(--line); color: var(--muted); }
-    summary { cursor: pointer; font-weight: 650; color: var(--ink); }
-    details p { margin: 10px 0 0; max-width: 80ch; }
-    footer { border-top: 1px solid var(--line); padding-block: 20px; color: var(--muted); font-size: 14px; }
-    @media (max-width: 760px) {
-      .wrap { width: calc(100% - 32px); }
-      .hero { min-height: 0; grid-template-columns: 1fr; }
-      .hero-copy { padding: 38px 0 24px; }
-      .hero h1 { margin-bottom: 16px; max-width: 13ch; }
-      .hero p { margin-bottom: 18px; }
-      .hero-art { min-height: 0; aspect-ratio: 1.65; margin: 0 0 12px; border-radius: 19px; }
-      .hero-art::after { display: none; }
-      .layout { grid-template-columns: 1fr; }
-      .tool { padding-block: 32px 38px; }
-    }
-    @media (max-width: 520px) {
-      .masthead .wrap { min-height: 62px; }
-      .masthead nav { display: none; }
-    }
-    @media (max-width: 360px) {
-      .fields { grid-template-columns: 1fr; }
-    }
-  </style>
-</head>
-<body>
-  <header class="masthead">
-    <div class="wrap">
-      <a class="brand" href="./"><span aria-hidden="true">✦</span> Мультитул</a>
-      <nav aria-label="Инструменты"><a href="#rental-yield">Доходность аренды</a></nav>
-      <a class="pill" href="https://max.ru/channel_anton_gomelko">Блог в MAX <span aria-hidden="true">↗</span></a>
+
+:root { --bg:var(--paper); --green:var(--olive); --pale:#eaf1bb; --white:#fefcf7; --warn:#8b451c; }
+.tool { scroll-margin-top:24px; padding-block:44px 56px; }
+.tool h2#tool-title { font-size:clamp(30px,4vw,52px); font-weight:650; letter-spacing:-.055em; line-height:1.07; }
+.tool .kicker { font-size:12px; font-weight:750; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin:0 0 10px; }
+.tool .lead { max-width:76ch; }
+.footer { border-top:1px solid var(--line); padding-block:24px; color:var(--muted); font-size:14px; }
+.hero-art svg { width:100%; height:100%; display:block; position:absolute; }
+.hero-art { background:radial-gradient(ellipse at 63% 45%,#e0e0d0, #eeebe2 47%,#f8f5ef 78%); }
+.hero-art::after { pointer-events:none; }
+.tool h2, .tool h3, .tool p { margin: 0; }
+
+.tool h2 { font-size: 1.25rem; letter-spacing: -.025em; }
+.tool h3 { font-size: 1.06rem; }
+.tool a { color:var(--olive); }
+.lead { color: var(--muted); margin: 15px 0 23px; max-width: 735px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+button, select, input { border-radius: 8px; }
+.tab, .secondary, .remove { background: white; color: var(--green); border: 1px solid var(--line); padding: 8px 13px; font-weight: 650; }
+.tab[aria-pressed="true"], .add { background: var(--green); color: white; border: 1px solid var(--green); }
+.add { padding: 9px 14px; font-weight: 650; }
+.layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 18px; align-items: start; }
+.card { background: white; border: 1px solid var(--line); border-radius: 15px; padding: 18px; margin-bottom: 12px; }
+.card-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; }
+.field { display: flex; flex-direction: column; min-width: 0; gap: 4px; font-weight: 620; font-size: .87rem; }
+.field.wide { grid-column: 1 / -1; }
+input, select { width: 100%; padding: 8px 9px; color: var(--ink); background: #fbfdfb; border: 1px solid #bfcec6; min-height: 41px; }
+input[aria-invalid="true"] { border-color: #9c3d26; }
+:focus-visible { outline: 2px solid #238066; outline-offset: 3px; }
+small, .muted, .caption { color: var(--muted); font-weight: 400; }
+.caption { font-size: .88rem; margin: 8px 0; }
+summary { color: var(--green); font-weight: 650; cursor: pointer; }
+details { border-top: 1px solid var(--line); margin-top: 13px; padding-top: 11px; }
+details > .grid, details > section, details > p { margin-top: 10px; }
+.quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 13px; }
+.quote { border: 1px solid var(--line); padding: 11px; border-radius: 9px; min-width: 0; }
+.quote h3 { margin-bottom: 8px; }
+.quote .grid { grid-template-columns: 1fr; }
+.scenario .card-head { margin-bottom: 10px; }
+.scenario .remove { font-size: .82rem; padding: 4px 8px; }
+.result-overview { background: var(--green); color: white; padding: 17px 18px; border-radius: 15px; margin-bottom: 12px; }
+.result-overview p { margin-top: 6px; color: #e0efe8; font-size: .92rem; }
+.result + .result { margin-top: 12px; }
+.result h3 { margin-bottom: 8px; overflow-wrap: anywhere; }
+.verdict + .verdict { margin-top: 6px; }
+.quote-table { overflow-x: auto; margin: 10px 0; }
+.quote-table table { border-collapse: collapse; width: 100%; font-size: .82rem; }
+.quote-table th, .quote-table td { border-bottom: 1px solid var(--line); padding: 6px; text-align: right; white-space: nowrap; }
+.quote-table th:first-child { text-align: left; }
+.verdict { padding: 8px 10px; margin: 9px 0; background: var(--pale); border-radius: 7px; }
+.breakdown { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px 10px; align-items: baseline; margin: 8px 0; }
+.breakdown dt { color: var(--muted); overflow-wrap: anywhere; }
+.breakdown dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.breakdown .total { color: var(--ink); font-weight: 720; }
+.notice { color: var(--warn); font-size: .88rem; margin-top: 8px; }
+.output details { font-size: .9rem; }
+.output .result details:last-child { margin-bottom: 0; }
+.sources { max-width: 820px; font-size: .88rem; }
+.sources p { margin-top: 9px; }
+[hidden] { display: none !important; }
+
+.tool .lead { margin:12px 0 22px; color:var(--muted); }
+.tool .layout { grid-template-columns:minmax(0,1.22fr) minmax(0,1fr); gap:16px; }
+.tool .card { background:#fefcf7; border-radius:25px; padding:clamp(16px,2.4vw,27px); }
+.tool input, .tool select { min-height:46px; border-radius:12px; background:var(--paper); border-color:#c5c0b3; }
+.tool .tab,.tool .secondary,.tool .remove,.tool .add { border-radius:999px; min-height:44px; color:var(--ink); background:transparent; border-color:#cbc5b7; }
+.tool .tab[aria-pressed="true"],.tool .add { background:var(--lime); border-color:#b6d02f; color:var(--ink); }
+.tool .tab:hover,.tool .add:hover { border-color:var(--ink); }
+.tool .result-overview, .tool .result { color:#fff; background:radial-gradient(ellipse at 98% 0%,#3b4218,#202018 49%,#1b1b16 76%); border-color:#242419; border-radius:25px; }
+.tool .result-overview { padding:24px; }
+.tool .result-overview h2 { color:var(--lime); }
+.tool .result-overview p,.tool .result .caption,.tool .result .breakdown dt { color:#d5d5c6; }
+.tool .result .breakdown .total { color:var(--lime); }
+.tool .result .verdict { background:#d7f749; color:var(--ink); border-radius:12px; }
+.tool .result .notice { color:#ffe3a3; }
+.tool .result summary { color:#fff; }
+.tool .result details { border-color:#555747; }
+.tool .quote { border-radius:16px; }
+.tool .jump { font-size:14px; align-self:center; padding:8px; }
+.tool .sources { max-width:90ch; padding:18px 0; }
+.hero p { max-width:35ch; }
+.hero h1 { max-width:12ch; font-size:clamp(45px,5.7vw,85px); text-wrap:balance; }
+@media(min-width:796px) {.tool .jump {display:none}}
+@media(max-width:795px) {
+ .wrap {width:calc(100% - 32px)}
+ .hero {min-height:0;grid-template-columns:1fr}
+ .hero-copy {padding:38px 0 24px}
+ .hero h1 {margin-bottom:16px;max-width:14ch}
+ .hero p {margin-bottom:18px}
+ .hero-art {aspect-ratio:1.65;margin:0 0 12px;border-radius:19px}
+ .hero-art::after{display:none}
+ .tool .layout{grid-template-columns:1fr;gap:14px}
+ .tool{padding-block:32px 38px}
+}
+@media(max-width:520px){.masthead .wrap{min-height:62px}.masthead nav{display:none}.tool .card{padding:16px}.tool .breakdown{grid-template-columns:minmax(0,1fr) auto;font-size:.88rem}}
+@media(max-width:380px){.tool .quotes,.tool .grid{grid-template-columns:1fr}.tool .breakdown{grid-template-columns:1fr}.tool .breakdown dd{text-align:left;white-space:normal}}
+</style></head><body>
+<header class="masthead"><div class="wrap">
+ <a class="brand" href="./"><span aria-hidden="true">✦</span> Мультитул</a>
+ <nav aria-label="Инструменты"><a href="#3d-printing">Калькулятор 3D-печати</a></nav>
+ <a class="pill" href="https://max.ru/channel_anton_gomelko">Блог в MAX <span aria-hidden="true">↗</span></a>
+</div></header>
+<main class="wrap">
+<section class="hero" aria-labelledby="page-title"><div class="hero-copy">
+ <h1 id="page-title">Купить 3D-принтер или заказать печать?</h1>
+ <p>Посчитайте, сколько стоит напечатать свою деталь и с какого тиража покупка принтера станет выгоднее.</p>
+ <a class="pill pill-dark" href="#3d-printing">Открыть калькулятор <span aria-hidden="true">↓</span></a>
+</div><div class="hero-art"><svg viewBox="0 0 760 510" role="img" aria-labelledby="art-title" xmlns="http://www.w3.org/2000/svg">
+<title id="art-title">Объёмная иллюстрация настольного 3D-принтера и лаймовой ленты</title>
+<defs>
+ <linearGradient id="frame" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f9f8f3"/><stop offset=".46" stop-color="#bdbfb5"/><stop offset=".74" stop-color="#72776e"/><stop offset="1" stop-color="#e4e6dc"/></linearGradient>
+ <linearGradient id="base" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#f9f9f1"/><stop offset=".5" stop-color="#cccec5"/><stop offset="1" stop-color="#72766e"/></linearGradient>
+ <linearGradient id="dark" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#55594d"/><stop offset="1" stop-color="#171a16"/></linearGradient>
+ <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c5e137" stop-opacity=".2"/><stop offset=".35" stop-color="#d7f749" stop-opacity=".95"/><stop offset=".68" stop-color="#a7cd14" stop-opacity=".82"/><stop offset="1" stop-color="#e9ff90" stop-opacity=".12"/></linearGradient>
+ <filter id="shadow" x="-35%" y="-35%" width="170%" height="170%"><feDropShadow dx="3" dy="15" stdDeviation="13" flood-color="#32372b" flood-opacity=".28"/></filter>
+ <radialGradient id="halo"><stop stop-color="#e8ff7c" stop-opacity=".92"/><stop offset="1" stop-color="#d7f749" stop-opacity="0"/></radialGradient>
+ <pattern id="layers" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 5H7" stroke="#1b1b16" stroke-opacity=".13"/></pattern>
+</defs>
+<ellipse cx="437" cy="252" rx="270" ry="225" fill="url(#halo)"/>
+<ellipse cx="443" cy="420" rx="244" ry="35" fill="#262b1e" opacity=".14"/>
+<path d="M101 324C55 207 251 54 488 59S737 222 662 316 477 420 309 419" stroke="#666d48" stroke-width="1.25" fill="none" opacity=".55"/>
+<path d="M152 306C54 228 219 147 387 116S638 130 676 68" stroke="url(#ribbon)" stroke-width="43" fill="none" stroke-linecap="round"/>
+<g filter="url(#shadow)">
+ <path d="M202 357 467 307 650 365 389 427Z" fill="url(#base)" stroke="#989d91" stroke-width="2"/>
+ <path d="M202 357 389 427 389 447 203 385Z" fill="#a2a79d"/>
+ <path d="M389 427 650 365 650 386 389 447Z" fill="#696f64"/>
+ <path d="M237 350 470 305 607 350 376 403Z" fill="url(#dark)" stroke="#272b25" stroke-width="2"/>
+ <path d="M246 352 373 400 596 350M278 346 406 393M313 339 439 385M347 332 472 377M380 325 505 369M415 319 539 361" fill="none" stroke="#b3b8a4" stroke-opacity=".2"/>
+ <path d="M250 346V101Q250 83 268 78L565 48Q585 46 585 65V331L561 337V83L274 112V353Z" fill="url(#frame)" stroke="#83887a" stroke-width="2" stroke-linejoin="round"/>
+ <path d="M270 114 561 84V103L274 133Z" fill="url(#dark)"/>
+ <path d="M278 170 557 140 557 157 278 187Z" fill="url(#frame)" stroke="#8f948b" stroke-width="2"/>
+ <path d="M389 146 463 137 483 151V217L408 231 389 214Z" fill="url(#base)" stroke="#858a7d" stroke-width="2"/>
+ <path d="M408 160 483 151V217L408 231Z" fill="#e1e3d9"/>
+ <path d="M425 178 468 172 468 197 425 204Z" fill="#30372b" rx="5"/>
+ <circle cx="447" cy="188" r="6" fill="#d7f749"/>
+ <path d="M437 228 449 226 446 241Z" fill="#777663"/>
+ <path d="M410 339 497 319 520 328 434 350Z" fill="#d7f749"/>
+ <path d="M410 339 410 324 459 244 482 251 455 321 497 309 520 318 520 328 434 350Z" fill="url(#frame)" stroke="#999b8b" stroke-width="1.4"/>
+ <path d="M410 339 410 324 459 244 482 251 455 321 497 309 520 318 520 328 434 350Z" fill="url(#layers)" opacity=".7"/>
+ <path d="M429 334 468 264 478 268 450 321Z" fill="#d7f749" opacity=".8"/>
+ <path d="M518 391 562 381 562 397 518 407Z" fill="#20261c"/>
+ <path d="M525 393 555 386" stroke="#d7f749" stroke-width="2"/>
+ <g transform="translate(595 153) rotate(-13)">
+ <ellipse cx="0" cy="0" rx="54" ry="68" fill="#93968a"/>
+ <ellipse cx="14" cy="-2" rx="54" ry="68" fill="#d7d9ca" stroke="#7d8171" stroke-width="2"/>
+ <ellipse cx="14" cy="-2" rx="39" ry="51" fill="#a5bb32"/>
+ <ellipse cx="14" cy="-2" rx="31" ry="43" fill="#c6d44c" stroke="#e6f681" stroke-width="3"/>
+ <ellipse cx="14" cy="-2" rx="16" ry="22" fill="#62674b"/>
+ <path d="M-19 -25C48 -8 42 13 -15 29M-22 -13C42 5 38 29 -15 37" stroke="#edff93" stroke-width="2" fill="none" opacity=".8"/>
+ </g>
+</g>
+<path d="M675 285C734 389 539 459 367 453S121 381 154 339" stroke="url(#ribbon)" stroke-width="27" fill="none" stroke-linecap="round" opacity=".88"/>
+<path d="M654 270 658 282 671 286 658 290 654 303 650 290 637 286 650 282Z" fill="#424a0e"/>
+<path d="M272 53 276 64 287 68 276 72 272 83 268 72 257 68 268 64Z" fill="#424a0e"/>
+</svg></div></section>
+<section class="tool" id="3d-printing" aria-labelledby="tool-title">
+<header>
+  <p class="kicker">Бесплатный инструмент · 01</p>
+  <h2 id="tool-title">Калькулятор 3D-печати</h2>
+  <p class="lead">Сравните затраты на домашнюю FDM-печать с ценой заказа той же детали. Для примера — кабельная клипса и подставка для телефона. Для своей детали понадобятся данные слайсера и цена от исполнителя.</p>
+  <div class="tabs" role="group" aria-label="Режим калькулятора">
+    <button class="tab" id="example-tab" type="button" aria-pressed="false">Пример с клипсами</button>
+    <button class="tab" id="stand-tab" type="button" aria-pressed="true">Пример с подставками</button>
+    <button class="tab" id="custom-tab" type="button" aria-pressed="false">Своя деталь</button>
+    <a class="jump" href="#results">К результату</a>
+  </div>
+</header>
+<div class="layout">
+  <form id="form" autocomplete="off" novalidate>
+    <div id="inputs"></div>
+    <div class="card-head">
+      <button id="add-scenario" class="add" type="button">Добавить тираж</button>
+      <a class="jump" href="#results">Смотреть результат</a>
     </div>
-  </header>
+  </form>
+  <section class="output" id="results" aria-labelledby="results-title">
+    <header class="result-overview">
+      <h2 id="results-title">Сколько получится</h2>
+      <p>Каждый тираж — самостоятельный сценарий. Суммы по сценариям не складываются.</p>
+    </header>
+    <div id="stand-threshold" hidden></div>
+    <div id="summary"></div>
+  </section>
+</div>
+<details class="sources">
+  <summary>Как устроен расчёт и откуда данные примера</summary>
+  <p>Для сопоставления используйте одну версию модели, одинаковый материал, масштаб, требования к посадке, поверхности и допускам. Вводите цену всего тиража с минимальной суммой заказа и скидкой. Если цена включает доставку или обработку, не добавляйте их повторно.</p>
+  <p>Расход из слайсера должен включать весь пластик в удачном запуске: модель, поддержки, кайму и технологические отходы, если они отражены в его отчёте. Потери на неудачных запусках можно внести отдельно. Калькулятор оценивает электричество по мощности и машинному времени или использует введённые кВт·ч. Если измерение включает прогрев, не прибавляйте энергию запуска.</p>
+  <p>Расход на пластик оценивается по использованным граммам. В денежном бюджете учитывается покупка целых катушек. Оборудование учитывается один раз. Оценочную перепродажу вычитаем только из экономических затрат к концу периода и только при покупке. Личное время показываем отдельно и включаем в экономическое сравнение при заданной ставке.</p>
+  <p>Пример от 23.12.2026. A1 mini, Generic PETG, сопло 0,4 мм, слой 0,20 мм, заполнение 25%. Расход и время взяты из SimplyPrint с движком BambuStudio. Заказы — предварительные онлайн-оценки. Доставка и сроки получения в примере неизвестны.</p>
+  <p>Подставка для телефона 75 × 85 × 90 мм. На A1 mini нарезаны раскладки из 1, 2, 3 и 4 подставок. Пять считаем как 4 + 1, двадцать — как пять запусков по четыре. Пробную печать, расходы на брак и доставку в пример не включали. <a href="https://www.innerscene.com/tools/library/3d-parts/phone-stand-angled-original-3d-printable-8aef9ee2">STL подставки</a>.</p>
+  <p><a href="https://www.innerscene.com/tools/library/3d-parts/6-mm-cable-clip-5e837b75">Модель клипсы</a> · <a href="https://lider-3d.ru/catalog/3d_printery/3d_printer_bambu_lab_a1_mini/">Цена A1 mini</a> · <a href="https://lider-3d.ru/catalog/materialy/plastik_dlya_3d_printerov/petg_plastik_lider_3d_classic_dlya_3d_printera/">Цена PETG</a> · <a href="https://poligon3d.ru/calculator.html">«Полигон»</a> · <a href="https://pro3dlab.ru/kalkulyator-3d-pechati">PRO3DLAB</a> · <a href="https://www.printsellertools.com/bambu-a1-power-consumption/">Мощность A1 mini</a> · <a href="https://amp.rbc.ru/regional/spb_sz/03/10/2026/6a883b3f9a7947ae3eef36cc">Тариф примера</a></p>
+</details>
+<noscript><p>Для расчёта включите JavaScript в браузере.</p></noscript></section>
+</main><footer class="footer"><div class="wrap">Расчёты выполняются в браузере. Введённые суммы никуда не отправляются.</div></footer>
+<script>
+'use strict';
 
-  <main class="wrap">
-    <section class="hero" aria-labelledby="page-title">
-      <div class="hero-copy">
-        <h1 id="page-title">Сколько приносит квартира под сдачу?</h1>
-        <p>Посчитайте, сколько денег останется за год с учётом простоя, расходов и налога.</p>
-        <a class="pill pill-dark" href="#rental-yield">Открыть калькулятор <span aria-hidden="true">↓</span></a>
+const $ = id => document.getElementById(id);
+const rub = new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', maximumFractionDigits: 2 });
+const amount = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 3 });
+const money = value => rub.format(value);
+const number = value => amount.format(value);
+const safe = value => String(value ?? '').replace(/[&<>"']/g, char => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+})[char]);
+
+const offer = (name = '', price = '') => ({
+  name, price, status: 'estimate', shippingType: 'unknown', shipping: '', extra: '0',
+  minutes: '0', days: ''
+});
+
+function scenario(units = '1', grams = '', minutes = '', quotes = [offer(), offer()]) {
+  return {
+    units, grams, minutes, repeats: '1', runs: '1', energy: '',
+    retryGrams: '0', retryMinutes: '0', retryRuns: '0', retryEnergy: '',
+    laborMinutes: '0', other: '0', homeDays: '', deadline: '', quotes
+  };
+}
+
+function settings(overrides = {}) {
+  return {
+    detail: '', machine: '', period: '12', compatibility: 'unknown', ownership: 'buy',
+    printer: '', gear: '0', printerShippingType: 'unknown', printerShipping: '',
+    spoolPrice: '', spoolWeight: '1000', stock: '0', tariff: '', watts: '',
+    startEnergy: '0', laborRate: '0', upkeep: '0', resale: '0', startupDays: '',
+    thresholdPol: '', thresholdPro: '', thresholdLabor: '0',
+    ...overrides
+  };
+}
+
+const sampleQuotes = (poligon = '800', pro3dlab = '500') =>
+  [offer('Полигон', poligon), offer('PRO3DLAB', pro3dlab)];
+const sampleSettings = detail => settings({
+  detail, machine: 'Bambu Lab A1 mini', printer: '16999',
+  spoolPrice: '689', tariff: '7,88', watts: '75'
+});
+const models = {
+  example: {
+    global: sampleSettings('Клипса под кабель Ø6 мм · PETG'),
+    scenarios: [
+      scenario('1', '1,45', '9:19', sampleQuotes()),
+      scenario('5', '6,98', '26:17', sampleQuotes()),
+      scenario('20', '27,7', '1:29:50', sampleQuotes())
+    ]
+  },
+  stand: {
+    global: sampleSettings('Подставка для телефона 75 × 85 × 90 мм · PETG'),
+    scenarios: [
+      scenario('1', '48,56', '2:19:33', sampleQuotes('800', '557')),
+      { ...scenario('5', '242,57', '9:16:35', sampleQuotes('2585', '2785')), runs: '2' },
+      { ...scenario('20', '970,05', '34:45:10', sampleQuotes('8271', '11137')), runs: '5' }
+    ]
+  },
+  custom: { global: settings(), scenarios: [scenario()] }
+};
+let mode = 'stand';
+
+// Онлайн-оценки за весь тираж, по порядку от 1 до 47. Скидки уже включены.
+const standQuotes = [
+  [800, 557], [1034, 1114], [1551, 1671], [2068, 2228], [2585, 2785], [3102, 3341], [3619, 3898],
+  [4136, 4455], [4653, 5012], [5169, 5569], [5686, 6126], [6203, 6682], [6720, 7239], [7237, 7796],
+  [7754, 8353], [6617, 8910], [7030, 9467], [7444, 10023], [7858, 10580], [8271, 11137], [8685, 11694],
+  [9098, 12251], [9512, 12808], [9925, 13364], [10339, 13921], [10752, 14478], [11166, 15035], [11580, 15592],
+  [11993, 16148], [12407, 16705], [12820, 17262], [13234, 17819], [13647, 18376], [14061, 18933], [14474, 19489],
+  [14888, 20046], [15302, 20603], [15715, 21160], [16129, 21717], [16542, 22274], [16956, 22830], [17369, 23387],
+  [17783, 23944], [18197, 24501], [18610, 25058], [19024, 25615], [19437, 26171]
+];
+const standPlates = [
+  { centigrams: 0, seconds: 0 },
+  { centigrams: 4856, seconds: 8373 },
+  { centigrams: 9705, seconds: 12893 },
+  { centigrams: 14553, seconds: 18899 },
+  { centigrams: 19401, seconds: 25022 }
+];
+
+const deliveryOptions = [
+  ['unknown', 'Пока неизвестна'],
+  ['included', 'Включена в цену или самовывоз'],
+  ['known', 'Указать отдельно']
+];
+const quoteStatuses = [['estimate', 'Предварительная'], ['confirmed', 'Подтверждена исполнителем']];
+const ownershipOptions = [['buy', 'Нужно купить'], ['have', 'Уже есть']];
+const compatibilityOptions = [
+  ['unknown', 'Нужна контрольная печать'],
+  ['yes', 'Подходит по проверке'],
+  ['no', 'Не подходит для детали']
+];
+
+function field(path, label, value, options = {}) {
+  const { type = 'number', choices, help, wide = false, hint = '', condition = '' } = options;
+  const id = 'f-' + path.replaceAll('.', '-');
+  const visibility = condition ? ' data-when="' + condition + '"' : '';
+  const description = help ? ' aria-describedby="' + id + '-help"' : '';
+  const control = choices
+    ? '<select id="' + id + '" data-path="' + path + '"' + description + '>' +
+      choices.map(([key, text]) => '<option value="' + key + '"' + (key === value ? ' selected' : '') + '>' + text + '</option>').join('') + '</select>'
+    : '<input id="' + id + '" data-path="' + path + '" data-type="' + type +
+      '" inputmode="' + (type === 'text' || type === 'duration' ? 'text' : type === 'count' ? 'numeric' : 'decimal') +
+      '" value="' + safe(value) + '" placeholder="' + safe(hint) + '"' + description + '>';
+  return '<label class="field' + (wide ? ' wide' : '') + '"' + visibility + ' for="' + id + '">' +
+    label + control + (help ? '<small id="' + id + '-help">' + help + '</small>' : '') + '</label>';
+}
+
+function globalForm(values) {
+  const f = (key, label, options) => field('global.' + key, label, values[key], options);
+  return `<section class="card" aria-labelledby="setup-title">
+    <div class="card-head"><h2 id="setup-title">Деталь и принтер</h2></div>
+    <div class="grid">
+      ${f('detail', 'Деталь и материал', { type: 'text', hint: 'Например, держатель из PETG' })}
+      ${f('machine', 'Модель принтера', { type: 'text', hint: 'Например, A1 mini' })}
+      ${f('ownership', 'Принтер', { choices: ownershipOptions })}
+      ${f('period', 'Период сравнения, мес.', { type: 'count', help: 'Для повторных заказов, обслуживания и перепродажи.' })}
+      ${f('compatibility', 'Принтер подходит для детали?', { choices: compatibilityOptions, help: 'Проверьте размер, материал, качество и посадку.' })}
+      ${f('printer', 'Цена принтера, ₽', { condition: 'buy', hint: 'Цена продавца' })}
+      ${f('spoolPrice', 'Цена катушки, ₽', { hint: 'Например, 689' })}
+      ${f('spoolWeight', 'Чистый вес пластика в катушке, г')}
+      ${f('tariff', 'Тариф электричества, ₽/кВт·ч', { hint: 'Например, 7,88' })}
+      ${f('watts', 'Средняя мощность, Вт', { hint: 'Например, 75', help: 'Можно пропустить, если есть кВт·ч по ваттметру.' })}
+    </div>
+    <details>
+      <summary>Расширенные расходы и исходные данные</summary>
+      <div class="grid">
+        ${f('gear', 'Принадлежности для старта, ₽', { condition: 'buy', help: 'Только то, что нужно купить для этой печати.' })}
+        ${f('printerShippingType', 'Доставка принтера и комплекта', { choices: deliveryOptions, condition: 'buy' })}
+        ${f('printerShipping', 'Доставка комплекта, ₽', { condition: 'printer-shipping' })}
+        ${f('startupDays', 'Ожидание принтера и подготовка, дней', { condition: 'buy', hint: 'Если известны' })}
+        ${f('stock', 'Пластик уже в наличии, г', { help: 'Уменьшает число новых катушек в денежном бюджете.' })}
+        ${f('startEnergy', 'Доп. энергия на запуск, кВт·ч', { help: 'Только если прогрев и обслуживание вне замера или времени слайсера.' })}
+        ${f('laborRate', 'Оценка личного времени, ₽/ч', { help: 'При 0 время показывается без денежной оценки.' })}
+        ${f('upkeep', 'Обслуживание за весь период, ₽')}
+        ${f('resale', 'Оценка перепродажи к концу периода, ₽', { condition: 'buy', help: 'Учитывается только в экономических затратах.' })}
       </div>
-      <div class="hero-art">
-        <img src="./rental-hero.jpg" alt="" width="1440" height="960" fetchpriority="high">
+    </details>
+    ${mode === 'stand' ? `<details>
+      <summary>Порог покупки подставок с доставкой и личным временем</summary>
+      <div class="grid">
+        ${f('thresholdPol', 'Доставка «Полигона» за один заказ, ₽', { hint: 'Оставьте пустым, если неизвестна' })}
+        ${f('thresholdPro', 'Доставка PRO3DLAB за один заказ, ₽', { hint: 'Оставьте пустым, если неизвестна' })}
+        ${f('thresholdLabor', 'Активное время на запуск A1 mini, мин', { help: 'Умножается на число запусков и ставку личного времени.' })}
       </div>
-    </section>
+      <p class="caption">Этот блок относится к одному заказу подставок. Он использует сохранённые цены для 1–47 штук. Доставку принтера можно добавить в расширенных расходах выше.</p>
+    </details>` : ''}
+  </section>`;
+}
 
-    <section class="tool" id="rental-yield" aria-labelledby="rental-title">
-      <h2 id="rental-title">Доходность аренды</h2>
-      <p class="subtle">Укажите суммы для своей квартиры или начните с готового примера.</p>
-      <div class="layout">
-        <form class="panel" id="rental-form">
-          <div class="fields">
-            <div><label for="price">Цена квартиры, ₽</label><input id="price" name="price" type="number" min="1" step="1" required></div>
-            <div><label for="setup">Ремонт, мебель и оформление, ₽</label><input id="setup" name="setup" type="number" min="0" step="1" value="0" required></div>
-            <div><label for="rent">Аренда в месяц, ₽</label><input id="rent" name="rent" type="number" min="0" step="1" required></div>
-            <div><label for="vacancy">Месяцев простоя за год</label><input id="vacancy" name="vacancy" type="number" min="0" max="12" step="0.5" value="0" required></div>
-            <div><label for="expenses">Расходы владельца за год, ₽</label><input id="expenses" name="expenses" type="number" min="0" step="1" value="0" required></div>
-            <div><label for="tax">Налог с аренды за год, ₽</label><input id="tax" name="tax" type="number" min="0" step="1" value="0" required></div>
-          </div>
-          <div class="actions">
-            <button type="submit">Рассчитать</button>
-            <button type="button" id="example">Заполнить пример</button>
-            <button type="reset">Сбросить</button>
-          </div>
-          <small id="example-note" hidden>Пример условный. Подставьте свои суммы для расчёта.</small>
-        </form>
-        <div class="panel result" aria-live="polite" aria-atomic="true">
-          <h3>Результат за год</h3>
-          <p id="result-empty">Укажите цену и аренду, затем нажмите «Рассчитать».</p>
-          <dl id="result-values" hidden>
-            <div class="metric"><dt>Чистый доход</dt><dd><strong id="net"></strong></dd></div>
-            <div class="metric"><dt>Чистая доходность</dt><dd><strong id="yield"></strong></dd></div>
-            <div class="metric"><dt>Аренда за вычетом простоя</dt><dd id="gross"></dd></div>
-            <div class="metric"><dt>Всего вложено</dt><dd id="invested"></dd></div>
-          </dl>
-        </div>
+function quoteForm(values, index, slot) {
+  const f = (key, label, options) => field('scenarios.' + index + '.quotes.' + slot + '.' + key, label, values[key], options);
+  return `<section class="quote" aria-label="Предложение ${slot + 1}">
+    <h3>Предложение ${slot + 1}</h3>
+    <div class="grid">
+      ${f('name', 'Исполнитель', { type: 'text', hint: 'По желанию' })}
+      ${f('price', 'Цена за всю партию, ₽', { hint: 'Итого с учётом минимума и скидок' })}
+      ${f('shippingType', 'Доставка заказа', { choices: deliveryOptions })}
+      ${f('shipping', 'Доставка одной партии, ₽', { condition: 'quote-shipping' })}
+    </div>
+    <details>
+      <summary>Доплаты и срок</summary>
+      <div class="grid">
+        ${f('status', 'Как получена цена', { choices: quoteStatuses })}
+        ${f('extra', 'Доплаты за заказ, ₽', { help: 'Подготовка модели, постобработка и другие услуги вне цены.' })}
+        ${f('minutes', 'Ваше время на заказ, мин')}
+        ${f('days', 'Срок получения, дней', { hint: 'С изготовлением и доставкой' })}
       </div>
-      <details>
-        <summary>Как считается доходность</summary>
-        <p>Аренда за год = аренда за месяц × (12 − месяцы простоя). Чистый доход = аренда за год − расходы владельца − налог с аренды. Чистая доходность = чистый доход ÷ (цена квартиры + разовые расходы) × 100%.</p>
-        <p>В годовые расходы можно включить коммунальные платежи за свой счёт, страхование и текущий ремонт. Введите налог с аренды отдельной суммой. Ноль оставляет его за рамками расчёта. Модель рассчитана на покупку без ипотеки и оценивает доход от аренды за один год. Изменение цены квартиры и её продажа в расчёт не входят.</p>
-      </details>
-      <noscript><p>Для расчёта включите JavaScript в браузере.</p></noscript>
-    </section>
-  </main>
-  <footer><div class="wrap">Расчёты выполняются в браузере. Введённые суммы никуда не отправляются.</div></footer>
-  <script>
-    'use strict';
+    </details>
+  </section>`;
+}
 
-    function calculateRental({ price, setup, rent, vacancy, expenses, tax }) {
-      const invested = price + setup;
-      const gross = rent * (12 - vacancy);
-      const net = gross - expenses - tax;
-      return { invested, gross, net, yield: net / invested * 100 };
-    }
+function scenarioForm(values, index, canRemove) {
+  const f = (key, label, options) => field('scenarios.' + index + '.' + key, label, values[key], options);
+  return `<section class="card scenario" aria-labelledby="scenario-title-${index}">
+    <div class="card-head">
+      <h2 id="scenario-title-${index}">Тираж ${index + 1}</h2>
+      ${canRemove ? '<button class="remove" type="button" data-remove="' + index + '" aria-label="Убрать тираж ' + (index + 1) + '">Убрать</button>' : ''}
+    </div>
+    <div class="grid">
+      ${f('units', 'Годных деталей в одном заказе', { type: 'count' })}
+      ${f('repeats', 'Таких заказов за период', { type: 'count', help: 'Цена и доставка применяются к каждому отдельно.' })}
+      ${f('grams', 'Пластик на партию, г', { hint: 'Из слайсера со всеми поддержками' })}
+      ${f('minutes', 'Работа принтера на партию, мин', { type: 'duration', hint: 'Например, 90 или 1:30:00', help: 'Минуты, мин:сек или ч:мин:сек. Сумма по всем удачным запускам.' })}
+    </div>
+    <details>
+      <summary>Запуски, перепечатки и сроки</summary>
+      <div class="grid">
+        ${f('runs', 'Удачных запусков на партию', { type: 'count' })}
+        ${f('energy', 'Измерено на партию, кВт·ч', { hint: 'Если есть замер с прогревом', help: 'Заменяет оценку по мощности для удачных запусков.' })}
+        ${f('retryGrams', 'Потери на брак на партию, г')}
+        ${f('retryMinutes', 'Работа принтера на брак, мин')}
+        ${f('retryRuns', 'Дополнительных запусков из-за брака', { type: 'count' })}
+        ${f('retryEnergy', 'Измерено на брак, кВт·ч', { hint: 'По желанию отдельно от удачных запусков' })}
+        ${f('laborMinutes', 'Ваше активное время на партию, мин', { help: 'Слайсинг, подготовка, снятие поддержек, повторные попытки.' })}
+        ${f('other', 'Прочие расходы дома на партию, ₽', { help: 'Крепёж, подготовка модели или доводка, если нужны.' })}
+        ${f('homeDays', 'Домашняя партия будет готова через, дней', { hint: 'С учётом своего графика' })}
+        ${f('deadline', 'Партия нужна не позднее, дней', { hint: 'От начала заказа или печати' })}
+      </div>
+    </details>
+    <div class="quotes">${values.quotes.map((quote, slot) => quoteForm(quote, index, slot)).join('')}</div>
+  </section>`;
+}
 
-    const form = document.getElementById('rental-form');
-    const inputs = ['price', 'setup', 'rent', 'vacancy', 'expenses', 'tax'];
-    const emptyResult = document.getElementById('result-empty');
-    const resultValues = document.getElementById('result-values');
-    const exampleNote = document.getElementById('example-note');
-    const rubles = new Intl.NumberFormat('ru-RU', {
-      style: 'currency', currency: 'RUB', maximumFractionDigits: 2, minimumFractionDigits: 0
+function parse(value, integer = false) {
+  const text = String(value ?? '').trim().replace(/[\s\u00a0\u202f]/g, '').replace(',', '.');
+  if (!text || !/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(text)) return null;
+  const result = Number(text);
+  return Number.isFinite(result) && result <= 1e9 && (!integer || Number.isSafeInteger(result)) ? result : null;
+}
+
+function duration(value) {
+  const text = String(value ?? '').trim();
+  if (!text.includes(':')) return parse(text);
+  if (!/^\d{1,8}:[0-5]\d(?::[0-5]\d)?$/.test(text)) return null;
+  const parts = text.split(':').map(Number);
+  return parts.length === 2 ? parts[0] + parts[1] / 60 : parts[0] * 60 + parts[1] + parts[2] / 60;
+}
+
+function delivery(type, value) {
+  if (type === 'included') return { value: 0, unknown: false };
+  const declared = type === 'known' ? parse(value) : null;
+  return { value: declared ?? 0, unknown: declared === null };
+}
+
+function energy(measured, minutes, runs, watts, perStart) {
+  if (measured !== null) return measured;
+  if (minutes === null || runs === null || perStart === null || (minutes > 0 && watts === null)) return null;
+  return minutes / 60 * (watts ?? 0) / 1000 + runs * perStart;
+}
+
+function timeStatus(days, deadline) {
+  if (deadline === null) return '';
+  if (days === null) return 'Срок не подтверждён';
+  return days <= deadline ? 'Укладывается в срок' : 'Позже нужного срока';
+}
+
+function calculate(g, s) {
+  const units = parse(s.units, true);
+  const repeats = parse(s.repeats, true);
+  const goodCount = units > 0 && repeats > 0 ? units * repeats : null;
+  const deadline = parse(s.deadline);
+  const own = g.ownership === 'have';
+  const power = parse(g.watts);
+  const start = parse(g.startEnergy);
+  const rate = parse(g.tariff);
+  const weight = parse(g.spoolWeight);
+  const spoolPrice = parse(g.spoolPrice);
+  const stock = parse(g.stock);
+  const minutes = duration(s.minutes);
+  const retryMinutes = parse(s.retryMinutes);
+  const grams = parse(s.grams);
+  const retryGrams = parse(s.retryGrams);
+  const usedPerBatch = grams > 0 && retryGrams !== null ? grams + retryGrams : null;
+  const runs = parse(s.runs, true);
+  const retryRuns = parse(s.retryRuns, true);
+  const goodEnergy = energy(parse(s.energy), minutes, runs > 0 ? runs : null, power, start);
+  const wastedEnergy = energy(parse(s.retryEnergy), retryMinutes, retryRuns, power, start);
+  const batchEnergy = goodEnergy !== null && wastedEnergy !== null ? goodEnergy + wastedEnergy : null;
+  const upkeep = parse(g.upkeep);
+  const extraHome = parse(s.other);
+  const laborRate = parse(g.laborRate);
+  const homeLabor = parse(s.laborMinutes);
+  const printerPrice = own ? 0 : parse(g.printer);
+  const gear = own ? 0 : parse(g.gear);
+  const inbound = own ? { value: 0, unknown: false } : delivery(g.printerShippingType, g.printerShipping);
+  const resale = own ? 0 : parse(g.resale);
+  const setupDays = own ? 0 : parse(g.startupDays);
+  const homeDays = parse(s.homeDays);
+  const firstDays = setupDays !== null && homeDays !== null ? setupDays + homeDays : null;
+
+  const gaps = [];
+  const period = parse(g.period, true);
+  if (!(period > 0)) gaps.push('период сравнения');
+  if ((s.energy.trim() && parse(s.energy) === null) || (s.retryEnergy.trim() && parse(s.retryEnergy) === null)) gaps.push('корректный замер электричества');
+  if (goodCount === null) gaps.push('количество деталей и заказов');
+  if (usedPerBatch === null) gaps.push('расход пластика');
+  if (!(weight > 0) || spoolPrice === null || stock === null) gaps.push('цену, вес катушки и остаток');
+  if (batchEnergy === null || rate === null) gaps.push('тариф и расход электричества или время со средней мощностью');
+  if (extraHome === null || upkeep === null || laborRate === null || homeLabor === null) gaps.push('дополнительные расходы и время');
+  if (printerPrice === null || (!own && printerPrice <= 0) || gear === null || resale === null) gaps.push('цену и параметры покупки принтера');
+  if (!own && printerPrice > 0 && resale > printerPrice) gaps.push('оценку перепродажи не выше цены принтера');
+
+  let home = null;
+  if (!gaps.length) {
+    const totalGrams = usedPerBatch * repeats;
+    const firstSpools = Math.ceil(Math.max(0, usedPerBatch - stock) / weight);
+    const spools = Math.ceil(Math.max(0, totalGrams - stock) / weight);
+    const energyCost = batchEnergy * repeats * rate;
+    const material = totalGrams / weight * spoolPrice;
+    const operating = material + energyCost + extraHome * repeats;
+    const acquisition = printerPrice + gear + inbound.value;
+    const labor = homeLabor * repeats / 60 * laborRate;
+    home = {
+      totalGrams, kWh: batchEnergy * repeats, material, energyCost, operating,
+      other: extraHome * repeats, acquisition, upkeep, labor, activeMinutes: homeLabor * repeats,
+      spools, spoolSpend: spools * spoolPrice, firstSpools,
+      firstCash: acquisition + firstSpools * spoolPrice,
+      cash: acquisition + spools * spoolPrice + energyCost + extraHome * repeats + upkeep,
+      economic: acquisition + operating + upkeep + labor - resale, resale,
+      remaining: stock + spools * weight - totalGrams,
+      minutes: minutes !== null && retryMinutes !== null ? (minutes + retryMinutes) * repeats : null,
+      deliveryUnknown: inbound.unknown, days: firstDays, timing: timeStatus(firstDays, deadline)
+    };
+  }
+  const quotes = s.quotes.map((item, index) => {
+    const price = parse(item.price);
+    const shipping = delivery(item.shippingType, item.shipping);
+    const extra = parse(item.extra);
+    const active = parse(item.minutes);
+    const days = parse(item.days);
+    const name = item.name.trim() || 'Предложение ' + (index + 1);
+    if (price === null || extra === null || active === null || goodCount === null) return { name, ready: false };
+    const cash = (price + shipping.value + extra) * repeats;
+    const activeMinutes = active * repeats;
+    const labor = laborRate === null ? null : activeMinutes / 60 * laborRate;
+    return {
+      name, ready: true, cash, labor, activeMinutes, confirmed: item.status === 'confirmed',
+      economic: labor === null ? null : cash + labor,
+      shipping: shipping.value * repeats, deliveryUnknown: shipping.unknown,
+      days, timing: timeStatus(days, deadline)
+    };
+  });
+  return { goodCount, units, repeats, home, quotes, gaps, deadline, period, compatibility: g.compatibility, own };
+}
+
+function pair(label, text, total = false) {
+  const className = total ? ' class="total"' : '';
+  return '<dt' + className + '>' + safe(label) + '</dt><dd' + className + '>' + safe(text) + '</dd>';
+}
+
+function time(min) {
+  const seconds = Math.round(min * 60);
+  const hours = Math.floor(seconds / 3600);
+  const remainder = seconds % 3600;
+  const mins = Math.floor(remainder / 60);
+  const secs = remainder % 60;
+  return [hours ? number(hours) + ' ч' : '', mins || hours ? mins + ' мин' : '', secs || !seconds ? secs + ' с' : ''].filter(Boolean).join(' ');
+}
+
+function comparison(r, basis) {
+  if (!r.home) return '';
+  const eligibleQuotes = r.quotes.filter(q => q.ready && q[basis] !== null &&
+    (r.deadline === null || q.days === null || q.days <= r.deadline));
+  const homeFits = r.compatibility !== 'no' && (r.deadline === null || r.home.days === null || r.home.days <= r.deadline);
+  if (!eligibleQuotes.length) {
+    if (!homeFits) return 'Домашний вариант не проходит по совместимости или сроку.';
+    return r.quotes.some(q => q.ready) ? 'Нет предложения с подходящей ценой и сроком.' : 'Добавьте предложение исполнителя, чтобы сравнить варианты.';
+  }
+  const best = eligibleQuotes.reduce((a, b) => a[basis] <= b[basis] ? a : b);
+  if (!homeFits) return 'Домашний вариант не проходит по совместимости или сроку. Из доступных расчётов заказа дешевле «' + best.name + '».';
+  const difference = (Math.round(r.home[basis] * 100) - Math.round(best[basis] * 100)) / 100;
+  const provisional = r.home.deliveryUnknown || eligibleQuotes.some(q => q.deliveryUnknown || !q.confirmed) ||
+    r.compatibility === 'unknown' || (r.deadline !== null && (r.home.days === null || eligibleQuotes.some(q => q.days === null)));
+  if (difference === 0) return (provisional ? 'По введённым данным ' : '') + 'домашний вариант и «' + best.name + '» стоят одинаково.';
+  const label = difference < 0 ? (r.own ? 'печатать дома' : 'купить принтер и печатать дома') : 'заказать у «' + best.name + '»';
+  return (provisional ? 'По введённым данным дешевле ' : 'Дешевле ') + label +
+    '. Разница ' + money(Math.abs(difference)) + '.';
+}
+
+function result(r, index) {
+  const label = r.goodCount === null ? 'Тираж ' + (index + 1) :
+    number(r.units) + ' шт.' + (r.repeats === 1 ? '' : ' × ' + number(r.repeats) + ' заказа(ов) · ' + number(r.goodCount) + ' шт. всего');
+  const h = r.home;
+  const cashVerdict = comparison(r, 'cash');
+  const useVerdict = comparison(r, 'economic');
+  const base = h ? pair('Пластик за период', money(h.material) + ' · ' + number(h.totalGrams) + ' г') +
+    pair('Электричество за период', money(h.energyCost) + ' · ' + number(h.kWh) + ' кВт·ч') +
+    (h.other ? pair('Прочие расходы на печать', money(h.other)) : '') +
+    pair('Печать дома', money(h.operating) + ' · ' + money(h.operating / r.goodCount) + '/шт.', true) +
+    pair('Деньги на старт первого заказа', money(h.firstCash)) +
+    pair('Денежные затраты дома за период', money(h.cash)) +
+    pair('Дом с учётом расхода пластика, времени и перепродажи', money(h.economic), true) : '';
+  const orders = r.quotes.map(q => q.ready
+    ? pair(q.name + (q.deliveryUnknown ? ' · доставка неизвестна' : ''), money(q.cash) + ' · ' + money(q.cash / r.goodCount) + '/шт.')
+    : pair(q.name, 'Укажите цену или тираж')).join('');
+  const financial = h ? `<details><summary>Покупка, катушки и время</summary>
+    <dl class="breakdown">
+      ${pair('Принтер, комплект и его известная доставка', money(h.acquisition))}
+      ${pair('Катушки за период · ' + number(h.spools) + ' шт.', money(h.spoolSpend))}
+      ${pair('Пластик останется', number(h.remaining) + ' г')}
+      ${pair('Обслуживание за период', money(h.upkeep))}
+      ${pair('Ваше активное время дома', time(h.activeMinutes) + ' · ' + money(h.labor))}
+      ${h.minutes === null ? '' : pair('Работа принтера за период', time(h.minutes))}
+      ${h.resale ? pair('Перепродажа принтера в конце периода', '−' + money(h.resale)) : ''}
+      ${r.quotes.filter(q => q.ready && q.labor !== null).map(q =>
+        pair(q.name + (q.deliveryUnknown ? ' · доставка' : ' · доставка сверх цены'), q.deliveryUnknown ? 'Неизвестна' : money(q.shipping)) +
+        pair(q.name + ' · ваше время', time(q.activeMinutes) + ' · ' + money(q.labor)) +
+        pair(q.name + ' · экономические затраты', money(q.economic), true)
+      ).join('')}
+    </dl>
+    <p class="caption">Деньги на старт — оборудование и целые катушки для первого заказа. Экономическое сравнение учитывает стоимость использованного пластика, личное время и заданную перепродажу.</p>
+  </details>` : '';
+  const timings = (r.deadline !== null || h?.days !== null && h?.days !== undefined || r.quotes.some(q => q.ready && q.days !== null))
+    ? '<details><summary>Срок получения первой партии</summary><dl class="breakdown">' +
+      (h ? pair('Дома' + (h.timing ? ' · ' + h.timing.toLocaleLowerCase('ru') : ''), h.days === null ? 'Неизвестен' : number(h.days) + ' дн.') : '') +
+      r.quotes.filter(q => q.ready).map(q => pair(q.name + (q.timing ? ' · ' + q.timing.toLocaleLowerCase('ru') : ''), q.days === null ? 'Неизвестен' : number(q.days) + ' дн.')).join('') +
+      '</dl><p class="caption">Для повторных заказов проверьте календарь отдельно.</p></details>' : '';
+  return `<article class="card result">
+    <h3>${label}</h3>
+    ${r.repeats > 1 && r.period > 0 ? '<p class="caption">Период сравнения: ' + number(r.period) + ' мес.</p>' : ''}
+    ${cashVerdict ? '<p class="verdict"><strong>По деньгам к оплате.</strong> ' + safe(cashVerdict) + '</p>' : ''}
+    ${useVerdict && useVerdict !== cashVerdict ? '<p class="verdict"><strong>С учётом израсходованного пластика.</strong> ' + safe(useVerdict) + '</p>' : ''}
+    ${h ? '' : '<p class="notice">Для домашнего расчёта заполните: ' + safe(r.gaps.join(', ')) + '.</p>'}
+    <dl class="breakdown">${base}${orders}</dl>
+    ${h?.deliveryUnknown ? '<p class="notice">Доставка принтера и комплекта пока неизвестна.</p>' : ''}
+    ${r.quotes.some(q => q.ready && q.deliveryUnknown) ? '<p class="notice">У неполных предложений в сумму входит только известная часть заказа.</p>' : ''}
+    ${r.quotes.some(q => q.ready && !q.confirmed) ? '<p class="caption">Есть предварительные цены заказа. Подтвердите сумму и срок у исполнителя.</p>' : ''}
+    ${h && r.compatibility === 'unknown' ? '<p class="caption">Посадка и качество на домашнем принтере ещё не подтверждены.</p>' : ''}
+    ${financial}${timings}
+  </article>`;
+}
+
+function standComparisonRows(global) {
+  const personalTime = parse(global.thresholdLabor);
+  const shipping = [global.thresholdPol, global.thresholdPro];
+  if (personalTime === null || shipping.some(value => value.trim() && parse(value) === null)) return [];
+  return standQuotes.map(([poligon, pro3dlab], index) => {
+    const units = index + 1;
+    const completePlates = Math.floor(units / 4);
+    const remainder = standPlates[units % 4];
+    const grams = (completePlates * standPlates[4].centigrams + remainder.centigrams) / 100;
+    const seconds = completePlates * standPlates[4].seconds + remainder.seconds;
+    const runs = completePlates + (units % 4 === 0 ? 0 : 1);
+    const item = scenario(String(units), String(grams), String(seconds / 60), sampleQuotes(String(poligon), String(pro3dlab)));
+    item.runs = String(runs);
+    item.laborMinutes = String(runs * personalTime);
+    item.quotes.forEach((quote, slot) => {
+      if (!shipping[slot].trim()) return;
+      quote.shippingType = 'known';
+      quote.shipping = shipping[slot];
     });
-    const percentage = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 });
+    const data = calculate(global, item);
+    if (!data.home) return null;
+    const [pol, pro] = data.quotes.map(quote => quote.cash);
+    return { units, pol, pro, best: Math.min(pol, pro), home: data.home };
+  }).filter(Boolean);
+}
 
-    function renderResult() {
-      const values = Object.fromEntries(inputs.map(name => [name, form.elements[name].valueAsNumber]));
-      const result = calculateRental(values);
-      for (const name of ['net', 'gross', 'invested']) {
-        document.getElementById(name).textContent = rubles.format(result[name]);
-      }
-      document.getElementById('yield').textContent = percentage.format(result.yield) + ' %';
-      emptyResult.hidden = true;
-      resultValues.hidden = false;
-    }
+function firstStandSaving(rows, seller, basis) {
+  return rows.find(row => Math.round(row.home[basis] * 100) < Math.round(row[seller] * 100)) ?? null;
+}
 
-    function clearResult() {
-      resultValues.hidden = true;
-      emptyResult.hidden = false;
-    }
+function standThreshold(global) {
+  if (global.ownership !== 'buy') return '<section class="card"><h3>Порог покупки</h3><p class="caption">Выберите «Нужно купить», чтобы добавить стоимость принтера к сравнению.</p></section>';
+  if (global.compatibility === 'no') return '<section class="card"><h3>Порог покупки</h3><p class="notice">Домашний принтер отмечен как неподходящий для этой детали.</p></section>';
+  const rows = standComparisonRows(global);
+  if (!rows.length) return '<section class="card"><h3>Порог покупки</h3><p class="notice">Проверьте параметры принтера, пластика, тарифа и доставки.</p></section>';
 
-    form.addEventListener('submit', event => {
-      event.preventDefault();
-      if (form.reportValidity()) renderResult();
+  const sellers = [['best', 'Дешевле обоих заказов'], ['pol', 'Дешевле «Полигона»'], ['pro', 'Дешевле PRO3DLAB']];
+  const allThresholds = sellers.map(([key, label]) => ({
+    label, economic: firstStandSaving(rows, key, 'economic'), cash: firstStandSaving(rows, key, 'cash')
+  }));
+  const unitLabel = row => row ? number(row.units) + ' шт.' : 'Не найден до 47 шт.';
+  const indices = new Set(allThresholds.flatMap(item => [item.economic, item.cash]).filter(Boolean)
+    .flatMap(row => [row.units - 1, row.units]));
+  const near = rows.filter(row => indices.has(row.units));
+  const unknown = rows[0].home.deliveryUnknown || !global.thresholdPol.trim() || !global.thresholdPro.trim();
+
+  return `<section class="card">
+    <h3>С какого тиража выгоднее купить A1 mini</h3>
+    <p class="caption">Один заказ подставок. Проверены цены на 23.12.2026 для каждого тиража от 1 до 47 штук. Скидки уже входят в оценки. Данные не экстраполируются на большие тиражи.</p>
+    <div class="quote-table"><table>
+      <thead><tr><th scope="col">С чем сравниваем</th><th scope="col">По расходу пластика</th><th scope="col">По оплате катушек</th></tr></thead>
+      <tbody>${allThresholds.map(row => '<tr><th scope="row">' + row.label + '</th><td>' + unitLabel(row.economic) + '</td><td>' + unitLabel(row.cash) + '</td></tr>').join('')}</tbody>
+    </table></div>
+    ${unknown ? '<p class="notice">Неизвестная доставка исключена. Укажите известную сумму в параметрах, чтобы пересчитать порог.</p>' : ''}
+    <p class="caption">При оплате закладываем целые катушки. В расчёте по расходу учитываем использованные граммы, оценку времени и перепродажу, если они заданы. Брак и сроки в этом пороге не заложены.</p>
+    ${near.length ? `<details id="stand-near"><summary>Цены на границе покупки</summary>
+      <div class="quote-table"><table><thead><tr><th scope="col">Шт.</th><th scope="col">Дома по расходу</th><th scope="col">Дома к оплате</th><th scope="col">«Полигон»</th><th scope="col">PRO3DLAB</th></tr></thead>
+      <tbody>${near.map(row => '<tr><th scope="row">' + number(row.units) + '</th>' +
+        [row.home.economic, row.home.cash, row.pol, row.pro].map(value => '<td>' + money(value) + '</td>').join('') + '</tr>').join('')}</tbody></table></div>
+    </details>` : ''}
+  </section>`;
+}
+
+function updateVisibility() {
+  const current = models[mode];
+  for (const element of $('inputs').querySelectorAll('[data-when]')) {
+    const path = element.querySelector('[data-path]').dataset.path.split('.');
+    const condition = element.dataset.when;
+    if (condition === 'buy') element.hidden = current.global.ownership !== 'buy';
+    if (condition === 'printer-shipping') element.hidden = current.global.ownership !== 'buy' || current.global.printerShippingType !== 'known';
+    if (condition === 'quote-shipping') element.hidden = current.scenarios[path[1]].quotes[path[3]].shippingType !== 'known';
+  }
+}
+
+function update() {
+  const opened = Array.from($('summary').querySelectorAll('.result')).map(card =>
+    Array.from(card.querySelectorAll('details')).map(details => details.open));
+  const { global, scenarios } = models[mode];
+  const nearOpen = $('stand-near')?.open;
+  $('stand-threshold').hidden = mode !== 'stand';
+  $('stand-threshold').innerHTML = mode === 'stand' ? standThreshold(global) : '';
+  if (nearOpen && $('stand-near')) $('stand-near').open = true;
+  $('summary').innerHTML = scenarios.map((item, index) => result(calculate(global, item), index)).join('');
+  Array.from($('summary').querySelectorAll('.result')).forEach((card, index) => {
+    Array.from(card.querySelectorAll('details')).forEach((details, offset) => {
+      details.open = Boolean(opened[index]?.[offset]);
     });
+  });
+}
 
-    form.addEventListener('input', () => {
-      exampleNote.hidden = true;
-      clearResult();
-    });
+function render() {
+  const { global, scenarios } = models[mode];
+  $('example-tab').setAttribute('aria-pressed', mode === 'example');
+  $('stand-tab').setAttribute('aria-pressed', mode === 'stand');
+  $('custom-tab').setAttribute('aria-pressed', mode === 'custom');
+  $('inputs').innerHTML = globalForm(global) + scenarios.map((item, index) => scenarioForm(item, index, scenarios.length > 1)).join('');
+  updateVisibility();
+  update();
+}
 
-    form.addEventListener('reset', () => {
-      exampleNote.hidden = true;
-      clearResult();
-    });
+$('form').addEventListener('submit', event => event.preventDefault());
+$('inputs').addEventListener('input', event => {
+  const control = event.target;
+  if (!control.dataset.path) return;
+  const keys = control.dataset.path.split('.');
+  const last = keys.pop();
+  const target = keys.reduce((object, key) => object[key], models[mode]);
+  target[last] = control.value;
+  if (control.dataset.type && control.dataset.type !== 'text') {
+    const read = control.dataset.type === 'duration' ? duration(control.value) : parse(control.value, control.dataset.type === 'count');
+    const invalid = control.value.trim() && read === null;
+    control.setAttribute('aria-invalid', Boolean(invalid));
+  }
+  if (control.tagName === 'SELECT') updateVisibility();
+  update();
+});
+$('inputs').addEventListener('click', event => {
+  const button = event.target.closest('[data-remove]');
+  if (!button) return;
+  models[mode].scenarios.splice(Number(button.dataset.remove), 1);
+  render();
+  $('add-scenario').focus();
+});
+$('add-scenario').addEventListener('click', () => {
+  const index = models[mode].scenarios.push(scenario()) - 1;
+  render();
+  $('f-scenarios-' + index + '-units').focus();
+});
+$('stand-tab').addEventListener('click', () => { mode = 'stand'; render(); });
+$('custom-tab').addEventListener('click', () => { mode = 'custom'; render(); });
+$('example-tab').addEventListener('click', () => { mode = 'example'; render(); });
 
-    document.getElementById('example').addEventListener('click', () => {
-      const example = { price: 8000000, setup: 400000, rent: 45000, vacancy: 1, expenses: 50000, tax: 19800 };
-      for (const [name, value] of Object.entries(example)) {
-        form.elements[name].value = value;
-      }
-      exampleNote.hidden = false;
-      renderResult();
-    });
-  </script>
-</body>
-</html>
+render();
+</script></body></html>
